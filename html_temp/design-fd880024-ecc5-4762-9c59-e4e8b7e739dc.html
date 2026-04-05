@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Māra Botanics | Organic Luxury Skincare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Premium serif & clean sans-serif -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+    <style>
+        :root {
+            --c-sand: #E2D3C4;
+            --c-sand-light: #EFE8E1;
+            --c-sage: #849376;
+            --c-sage-dark: #6C7A5E;
+            --c-terra: #B37552;
+            --c-terra-hover: #9B6241;
+            --c-ink: #2E3326;
+            --c-ink-light: #4A523E;
+            --c-cream: #F8F4F0;
+
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2.5rem;
+            --space-lg: 5rem;
+            --space-xl: 10rem;
+
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-pill: 100px;
+            --radius-arch: 200px 200px 0 0;
+
+            --shadow-subtle: 0 10px 40px -10px rgba(46, 51, 38, 0.08);
+            --shadow-card: 0 20px 40px -10px rgba(46, 51, 38, 0.15);
+            
+            --glass-bg: rgba(248, 244, 240, 0.6);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+            --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            --glass-blur: blur(12px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-smooth iframe {
+            pointer-events: none;
+        }
+
+        body {
+            background-color: var(--c-sand-light);
+            color: var(--c-ink);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Noise Texture Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3CfeColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.04 0" /%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            opacity: 0.8;
+        }
+
+        /* Removed Custom Cursor CSS */
+
+        /* Typography */
+        h1, h2, h3, h4, .serif {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            line-height: 1.1;
+            color: var(--c-ink);
+        }
+
+        h1 { font-size: clamp(3.5rem, 7vw, 7rem); letter-spacing: -0.01em; }
+        h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
+        h3 { font-size: 1.8rem; }
+        
+        .label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-weight: 500;
+            color: var(--c-terra);
+        }
+
+        p { font-size: 1.1rem; max-width: 65ch; }
+        a { color: inherit; text-decoration: none; transition: opacity 0.3s ease; }
+        a:hover, button:hover { cursor: pointer; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 3rem;
+            background-color: var(--c-terra);
+            color: var(--c-cream);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border-radius: var(--radius-pill);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--c-terra-hover);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: -1;
+        }
+
+        .btn:hover::before { transform: scaleX(1); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(179, 117, 82, 0.2); }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--c-ink);
+            border: 1px solid var(--c-ink);
+        }
+        .btn-outline::before { background-color: var(--c-ink); }
+        .btn-outline:hover { color: var(--c-cream); }
+        .btn-outline:hover::before { transform: scaleX(1); }
+
+        /* Container & Grid */
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 var(--space-md); }
+        
+        /* Glassmorphism Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: var(--glass-border);
+            transition: transform 0.4s ease;
+        }
+        nav.hidden { transform: translateY(-100%); }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; gap: var(--space-md); }
+        
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+        .hero-content { z-index: 2; }
+        .hero-content .label { display: block; margin-bottom: var(--space-md); }
+        .hero-content h1 { margin-bottom: var(--space-md); }
+        .hero-content p { margin-bottom: var(--space-lg); font-size: 1.25rem; color: var(--c-ink-light); }
+        
+        /* Fancy Masked Image Reveal */
+        .hero-visual { position: relative; height: 85vh; min-height: 600px; }
+        .hero-image-wrap {
+            position: absolute;
+            top: 0; right: 0;
+            width: 90%; height: 100%;
+            border-radius: var(--radius-arch);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+        .hero-image-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transform: scale(1.05); /* For parallax later maybe */
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .hero-visual:hover img { transform: scale(1.02); }
+
+        /* Floating Accent Card (Glassmorphism) */
+        .hero-accent-card {
+            position: absolute;
+            bottom: 10%; left: -5%;
+            padding: var(--space-md);
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: var(--radius-md);
+            z-index: 3;
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-accent-card .label { margin-bottom: var(--space-xs); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Story Section */
+        .story { padding: var(--space-xl) 0; background-color: var(--c-sage); color: var(--c-cream); position: relative; }
+        .story-grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-xl); align-items: center; }
+        
+        .story-image {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            aspect-ratio: 4/5;
+            position: relative;
+        }
+        .story-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1s ease;
+        }
+        .story-image:hover img { transform: scale(1.03); }
+
+        .story-content h2, .story-content .serif { color: var(--c-cream); margin-bottom: var(--space-md); }
+        .story-content p { color: rgba(248, 244, 240, 0.85); margin-bottom: var(--space-md); font-size: 1.15rem; }
+        .story .label { color: var(--c-sand); margin-bottom: var(--space-sm); display: block; }
+
+        /* Bestsellers */
+        .bestsellers { padding: var(--space-xl) 0; }
+        .section-header { text-align: center; margin-bottom: var(--space-lg); }
+        .section-header .label { display: block; margin-bottom: var(--space-xs); }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+        .product-card {
+            background-color: var(--c-sand);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card::before {
+            content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(to top, rgba(226, 211, 196, 0.8), transparent);
+            opacity: 0; transition: opacity 0.5s; z-index: 1; pointer-events: none;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-card); }
+        .product-card:hover::before { opacity: 1; }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius-arch);
+            overflow: hidden;
+            margin-bottom: var(--space-md);
+            position: relative;
+        }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .product-card:hover .product-image img { transform: scale(1.08); }
+
+        .product-info { padding: 0 var(--space-sm) var(--space-sm); text-align: center; position: relative; z-index: 2; }
+        .product-info h3 { margin-bottom: 0.5rem; font-size: 1.6rem; }
+        .product-meta {
+            display: flex; justify-content: center; gap: 0.5rem;
+            color: var(--c-ink-light); font-size: 0.85rem; margin-bottom: 0.5rem;
+            font-family: var(--font-serif);
+        }
+        .product-price { font-family: var(--font-sans); font-weight: 500; font-size: 1.1rem; }
+
+        /* Philosophy & Details */
+        .philosophy {
+            padding: var(--space-xl) 0;
+            background-color: var(--c-cream);
+            border-top: 1px solid rgba(46, 51, 38, 0.05);
+        }
+        .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+        
+        .phil-list { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-lg); }
+        .phil-item { display: flex; gap: var(--space-md); align-items: flex-start; }
+        .phil-icon {
+            width: 50px; height: 70px;
+            border: 1px solid var(--c-terra);
+            border-radius: 25px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; color: var(--c-terra);
+        }
+        
+        .phil-text h4 { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .phil-text p { font-size: 1rem; color: var(--c-ink-light); }
+        
+        .phil-visual { position: relative; height: 100%; min-height: 600px; display: flex; align-items: center; justify-content: center; }
+        .phil-glass-orb {
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(226,211,196,0.8), rgba(179,117,82,0.4));
+            position: absolute;
+            filter: blur(40px);
+            z-index: 0;
+            animation: pulse 8s alternate infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            100% { transform: scale(1.1); opacity: 0.9; }
+        }
+
+        .phil-img-main {
+            width: 70%; aspect-ratio: 3/4; object-fit: cover;
+            border-radius: var(--radius-md); box-shadow: var(--shadow-card);
+            position: relative; z-index: 2;
+        }
+
+        /* Footer */
+        footer { background-color: var(--c-ink); color: var(--c-cream); padding: var(--space-xl) 0 var(--space-md); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-xl); margin-bottom: var(--space-xl); }
+        .footer-brand h2 { color: var(--c-cream); margin-bottom: var(--space-sm); font-size: 2.5rem;}
+        .footer-brand p { color: rgba(248, 244, 240, 0.6); font-size: 1.1rem; }
+        
+        .newsletter-form { display: flex; border-bottom: 1px solid rgba(248, 244, 240, 0.3); padding-bottom: 0.8rem; margin-top: var(--space-lg); width: 80%; }
+        .newsletter-form input { background: transparent; border: none; color: var(--c-cream); font-family: var(--font-sans); font-size: 1.1rem; flex-grow: 1; outline: none; }
+        .newsletter-form input::placeholder { color: rgba(248, 244, 240, 0.3); }
+        .newsletter-form button { background: transparent; border: none; color: var(--c-terra); font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.9rem; cursor: pointer; transition: color 0.3s; font-weight: 500;}
+        .newsletter-form button:hover { color: var(--c-cream); }
+
+        .footer-links h4 { font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; color: rgba(248, 244, 240, 0.4); margin-bottom: var(--space-md); }
+        .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+        .footer-links a { font-size: 1rem; color: rgba(248, 244, 240, 0.8); }
+        .footer-links a:hover { color: var(--c-cream); }
+
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: var(--space-md); border-top: 1px solid rgba(248, 244, 240, 0.1); font-size: 0.85rem; color: rgba(248, 244, 240, 0.4); }
+
+        /* REVEAL ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+
+        @media (max-width: 1024px) {
+            .hero-grid, .story-grid, .philosophy-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .hero-visual { height: 60vh; min-height: 400px; }
+            .hero-accent-card { bottom: -5%; left: 5%; }
+            .story-grid { display: flex; flex-direction: column-reverse; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .newsletter-form { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo hover-target">Māra</a>
+            <div class="nav-links">
+                <a href="#philosophie" class="label hover-target">Philosophie</a>
+                <a href="#kollektion" class="label hover-target">Kollektion</a>
+                <a href="#journal" class="label hover-target">Journal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero container">
+        <div class="hero-grid">
+            <div class="hero-content reveal">
+                <span class="label">Botanical Luxury</span>
+                <h1>Die Rückkehr zur <br><span class="serif" style="font-style: italic;">wahren</span> Natur.</h1>
+                <p>Māra Botanics vereint uraltes Pflanzenwissen mit puristischer Hautpflege. Für Rituale, die erden, nähren und die Zeit anhalten.</p>
+                <a href="#kollektion" class="btn hover-target">Kollektion entdecken</a>
+            </div>
+            
+            <div class="hero-visual reveal delay-1">
+                <div class="hero-image-wrap">
+                    <img src="/assets/mara_hero_botanical_1775289799049.png" alt="Botanical textures and organic skincare">
+                </div>
+                <!-- Glassmorphism Card -->
+                <div class="hero-accent-card">
+                    <span class="label">Extraktionsverfahren</span>
+                    <h3 class="serif">Wild geerntet &<br>Kaltgepresst.</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy (Story) -->
+    <section id="philosophie" class="story">
+        <div class="container story-grid">
+            <div class="story-image reveal">
+                <img src="/assets/mara_story_hands_1775289837285.png" alt="Hands working with natural ingredients">
+            </div>
+            <div class="story-content reveal delay-1">
+                <span class="label">Unsere Essenz</span>
+                <h2>Verwurzelt in der <br>Reinheit der Erde.</h2>
+                <p>Unsere Philosophie entspringt einer einfachen Überzeugung: Die potentesten Heilmittel liegen nicht im Labor, sondern im Boden verborgen. Wir betrachten Hautpflege nicht als Routine, sondern als intimes Ritual der Rückverbindung.</p>
+                <p>Jeder Tropfen Māra ist ein Destillat aus handverlesenen, sonnenverwöhnten Botanika – schonend extrahiert, um die lebendige Lebenskraft der Pflanze zu bewahren.</p>
+                <br>
+                <a href="#" class="btn btn-outline hover-target" style="color: var(--c-cream); border-color: var(--c-cream);">Unsere Geschichte</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="kollektion" class="bestsellers container">
+        <div class="section-header reveal">
+            <span class="label">Kollektion</span>
+            <h2>Signatur-Rituale</h2>
+        </div>
+        
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <a href="#" class="product-card hover-target reveal">
+                <div class="product-image">
+                    <img src="/assets/mara_face_oil_1775289786111.png" alt="Luminous Face Oil">
+                </div>
+                <div class="product-info">
+                    <h3>Luminous Face Oil</h3>
+                    <div class="product-meta"><span>Hagebutte</span> • <span>Sanddorn</span></div>
+                    <span class="product-price">85 €</span>
+                </div>
+            </a>
+            
+            <!-- Product 2 -->
+            <a href="#" class="product-card hover-target reveal delay-1">
+                <div class="product-image">
+                    <img src="/assets/mara_clay_mask_1775289770965.png" alt="Purifying Clay Mask">
+                </div>
+                <div class="product-info">
+                    <h3>Purifying Clay Mask</h3>
+                    <div class="product-meta"><span>Französische Tonerde</span> • <span>Matcha</span></div>
+                    <span class="product-price">54 €</span>
+                </div>
+            </a>
+            
+            <!-- Product 3 -->
+            <a href="#" class="product-card hover-target reveal delay-2">
+                <div class="product-image">
+                    <img src="/assets/mara_botanical_mist_1775289821303.png" alt="Botanical Hydration Mist">
+                </div>
+                <div class="product-info">
+                    <h3>Botanical Mist</h3>
+                    <div class="product-meta"><span>Rosenwasser</span> • <span>Aloe</span></div>
+                    <span class="product-price">42 €</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Details/Philosophy Extensions -->
+    <section class="philosophy">
+        <div class="container philosophy-grid">
+            <div class="phil-content reveal">
+                <span class="label">Kompromisslos</span>
+                <h2>Rein. Kraftvoll.<br>Bewusst.</h2>
+                
+                <div class="phil-list">
+                    <div class="phil-item">
+                        <div class="phil-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L12 22M12 22C12 17 8 13 4 13M12 22C12 17 16 13 20 13M12 2C12 7 8 11 4 11M12 2C12 7 16 11 20 11"/></svg>
+                        </div>
+                        <div class="phil-text">
+                            <h4>100% Natürlichen Ursprungs</h4>
+                            <p>Keine synthetischen Füllstoffe. Nur pure, bioaktive Extrakte.</p>
+                        </div>
+                    </div>
+                    <div class="phil-item">
+                        <div class="phil-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16A4 4 0 0012 8A4 4 0 0012 16Z"/></svg>
+                        </div>
+                        <div class="phil-text">
+                            <h4>Ethisch Gewonnen</h4>
+                            <p>Wir arbeiten direkt mit Kleinbauern und regenerativer Landwirtschaft.</p>
+                        </div>
+                    </div>
+                    <div class="phil-item">
+                        <div class="phil-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4"/></svg>
+                        </div>
+                        <div class="phil-text">
+                            <h4>Mikrobiom-Freundlich</h4>
+                            <p>Respektiert und stärkt den natürlichen Säureschutzmantel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="phil-visual reveal delay-1">
+                <div class="phil-glass-orb"></div>
+                <img class="phil-img-main" src="/assets/mara_clay_mask_1775289770965.png" alt="Clay Mask Texture">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid reveal">
+                <div class="footer-brand">
+                    <h2>Māra</h2>
+                    <p>Wöchentliche Briefe über Hautgesundheit, <br>botanische Studien und exklusive Editionen.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Ihre Email-Adresse" required>
+                        <button type="submit" class="hover-target">Eintragen</button>
+                    </form>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Entdecken</h4>
+                    <ul>
+                        <li><a href="#" class="hover-target">Alle Produkte</a></li>
+                        <li><a href="#" class="hover-target">Die Philosophie</a></li>
+                        <li><a href="#" class="hover-target">Inhaltsstoffe</a></li>
+                        <li><a href="#" class="hover-target">Journal</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Service</h4>
+                    <ul>
+                        <li><a href="#" class="hover-target">Kontakt</a></li>
+                        <li><a href="#" class="hover-target">Versand & Retouren</a></li>
+                        <li><a href="#" class="hover-target">FAQ</a></li>
+                        <li><a href="#" class="hover-target">Impressum</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span>© 2024 Māra Botanics. All rights reserved.</span>
+                <span>Design basierend auf taktiler Ästhetik.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+        // Initialize Lenis smooth scroll
+        const lenis = new Lenis({
+            autoRaf: true,
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            touchMultiplier: 2,
+        });
+
+
+        // Hide Nav on Scroll Down, Show on Scroll Up
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Māra Botanics | Organic Luxury Skincare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* ═══════════════════════════════════════════
+           DESIGN TOKENS
+        ═══════════════════════════════════════════ */
+        :root {
+            --c-sand: #E2D3C4;
+            --c-sand-light: #EFE8E1;
+            --c-sage: #849376;
+            --c-sage-dark: #6C7A5E;
+            --c-sage-deep: #3D4A33;
+            --c-terra: #B37552;
+            --c-terra-hover: #9B6241;
+            --c-ink: #2E3326;
+            --c-ink-light: #4A523E;
+            --c-cream: #F8F4F0;
+            --c-cream-dark: #F0EAE3;
+            --c-gold: #C9A96E;
+
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2.5rem;
+            --space-lg: 5rem;
+            --space-xl: 10rem;
+
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 100px;
+            --radius-arch: 200px 200px 0 0;
+
+            --shadow-subtle: 0 10px 40px -10px rgba(46, 51, 38, 0.08);
+            --shadow-card: 0 20px 60px -15px rgba(46, 51, 38, 0.15);
+            --shadow-elevated: 0 30px 80px -20px rgba(46, 51, 38, 0.2);
+
+            --glass-bg: rgba(248, 244, 240, 0.65);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.35);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --glass-blur: blur(16px);
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════════ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        body {
+            background-color: var(--c-sand-light);
+            color: var(--c-ink);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Noise Texture Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.5;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ═══════════════════════════════════════════
+           PAGE LOAD CURTAIN
+        ═══════════════════════════════════════════ */
+        .curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .curtain-half {
+            position: absolute;
+            width: 100%;
+            height: 50%;
+            background-color: var(--c-ink);
+        }
+        .curtain-top { top: 0; }
+        .curtain-bottom { bottom: 0; }
+        .curtain-logo {
+            position: relative;
+            z-index: 10001;
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--c-cream);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        /* ═══════════════════════════════════════════
+           SCROLL PROGRESS BAR
+        ═══════════════════════════════════════════ */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--c-terra), var(--c-gold), var(--c-terra));
+            z-index: 10000;
+            transition: none;
+        }
+
+        /* ═══════════════════════════════════════════
+           TYPOGRAPHY
+        ═══════════════════════════════════════════ */
+        h1, h2, h3, h4, .serif {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            line-height: 1.08;
+            color: var(--c-ink);
+        }
+        h1 { font-size: clamp(3.2rem, 6.5vw, 6.5rem); letter-spacing: -0.01em; }
+        h2 { font-size: clamp(2.2rem, 3.8vw, 3.8rem); }
+        h3 { font-size: 1.8rem; }
+
+        .label {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-weight: 500;
+            color: var(--c-terra);
+        }
+
+        p { font-size: 1.1rem; max-width: 65ch; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Split text lines for animation */
+        .split-line {
+            display: block;
+            overflow: hidden;
+        }
+        .split-line-inner {
+            display: block;
+            transform: translateY(105%);
+        }
+
+        /* ═══════════════════════════════════════════
+           BUTTONS — Magnetic + Hover Fill
+        ═══════════════════════════════════════════ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 3.2rem;
+            background-color: var(--c-terra);
+            color: var(--c-cream);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+        }
+        .btn-text {
+            position: relative;
+            z-index: 2;
+            transition: color 0.4s ease;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: var(--c-ink);
+            border-radius: inherit;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s var(--ease-out-expo);
+            z-index: 1;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            transition: none;
+            z-index: 3;
+        }
+        .btn:hover::after {
+            left: 130%;
+            transition: left 0.7s var(--ease-out-expo);
+        }
+        .btn:hover::before { transform: scaleX(1); }
+        .btn:hover { box-shadow: 0 12px 28px rgba(179, 117, 82, 0.25); }
+        .btn:focus-visible { outline: 2px solid var(--c-terra); outline-offset: 4px; }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--c-cream);
+            border: 1px solid var(--c-cream);
+        }
+        .btn-outline::before { background-color: var(--c-cream); }
+        .btn-outline:hover .btn-text { color: var(--c-ink); }
+
+        /* ═══════════════════════════════════════════
+           LAYOUT
+        ═══════════════════════════════════════════ */
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 var(--space-md); }
+
+        /* ═══════════════════════════════════════════
+           NAVIGATION — Glassmorphism
+        ═══════════════════════════════════════════ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.4rem 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: var(--glass-border);
+            transition: transform 0.5s var(--ease-out-expo);
+        }
+        nav.hidden { transform: translateY(-100%); }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; gap: var(--space-md); }
+
+        .nav-links {
+            position: relative;
+        }
+        .nav-pill {
+            position: absolute;
+            height: 100%;
+            border-radius: var(--radius-pill);
+            background-color: rgba(179, 117, 82, 0.1);
+            border: 1px solid rgba(179, 117, 82, 0.15);
+            pointer-events: none;
+            transition: left 0.35s var(--ease-out-expo), width 0.35s var(--ease-out-expo), opacity 0.25s;
+            opacity: 0;
+            top: 0;
+        }
+        .nav-links:hover .nav-pill { opacity: 1; }
+
+        .nav-link {
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-pill);
+            z-index: 1;
+            transition: color 0.3s var(--ease-out-expo);
+        }
+        .nav-link:hover {
+            color: var(--c-terra);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: opacity 0.3s;
+        }
+        .logo:hover { opacity: 0.7; }
+
+        /* ═══════════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Gradient mesh background */
+        .hero-mesh {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .hero-mesh-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: meshFloat 20s ease-in-out infinite alternate;
+        }
+        .hero-mesh-orb:nth-child(1) {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--c-sand) 0%, transparent 70%);
+            top: -10%; right: -5%;
+        }
+        .hero-mesh-orb:nth-child(2) {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--c-sage) 0%, transparent 70%);
+            bottom: 10%; left: -5%;
+            animation-delay: -7s;
+            opacity: 0.25;
+        }
+        .hero-mesh-orb:nth-child(3) {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, var(--c-terra) 0%, transparent 70%);
+            top: 40%; left: 30%;
+            animation-delay: -14s;
+            opacity: 0.15;
+        }
+
+        @keyframes meshFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 15px) scale(0.95); }
+            100% { transform: translate(10px, -10px) scale(1.02); }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content { z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+        .hero-content .label { display: block; margin-bottom: var(--space-sm); }
+        .hero-content h1 { margin-bottom: var(--space-md); }
+        .hero-content p {
+            margin-bottom: var(--space-lg);
+            font-size: 1.2rem;
+            color: var(--c-ink-light);
+            line-height: 1.7;
+        }
+
+        .hero-visual { position: relative; height: 82vh; min-height: 550px; }
+        .hero-image-wrap {
+            position: absolute;
+            top: 0; right: 0;
+            width: 90%; height: 100%;
+            border-radius: var(--radius-arch);
+            overflow: hidden;
+            box-shadow: var(--shadow-elevated);
+        }
+        .hero-image-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transform: scale(1.15) translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        /* Floating Accent Card */
+        .hero-accent-card {
+            position: absolute;
+            bottom: 12%; left: -8%;
+            padding: var(--space-md);
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: var(--radius-md);
+            z-index: 3;
+        }
+        .hero-accent-card .label { margin-bottom: var(--space-xs); }
+
+        /* Floating botanical SVG */
+        .floating-leaf {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        .floating-leaf svg {
+            width: 100%;
+            height: 100%;
+        }
+        .leaf-1 { width: 180px; height: 180px; top: 15%; left: -3%; }
+        .leaf-2 { width: 120px; height: 120px; bottom: 20%; right: 2%; }
+
+        /* ═══════════════════════════════════════════
+           MARQUEE TICKER
+        ═══════════════════════════════════════════ */
+        .marquee {
+            padding: var(--space-md) 0;
+            overflow: hidden;
+            border-top: 1px solid rgba(46, 51, 38, 0.08);
+            border-bottom: 1px solid rgba(46, 51, 38, 0.08);
+            background-color: var(--c-cream);
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 50s linear infinite;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        .marquee-item {
+            flex-shrink: 0;
+            padding: 0 var(--space-lg);
+            font-family: var(--font-serif);
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            color: var(--c-ink);
+            opacity: 0.35;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .marquee-dot {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 0.5rem;
+            color: var(--c-terra);
+            opacity: 0.5;
+            font-size: 0.6rem;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ═══════════════════════════════════════════
+           STORY SECTION
+        ═══════════════════════════════════════════ */
+        .story {
+            padding: var(--space-xl) 0;
+            background-color: var(--c-sage-deep);
+            color: var(--c-cream);
+            position: relative;
+            overflow: hidden;
+        }
+        .story::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(132, 147, 118, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .story-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .story-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-elevated);
+            aspect-ratio: 4/5;
+            position: relative;
+        }
+        .story-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+        /* Clip-path reveal */
+        .image-reveal {
+            clip-path: inset(100% 0 0 0);
+        }
+
+        .story-content h2 { color: var(--c-cream); margin-bottom: var(--space-md); }
+        .story-content p { color: rgba(248, 244, 240, 0.8); margin-bottom: var(--space-md); font-size: 1.15rem; line-height: 1.75; }
+        .story .label { color: var(--c-sand); margin-bottom: var(--space-sm); display: block; }
+
+        /* ═══════════════════════════════════════════
+           BESTSELLERS / COLLECTION
+        ═══════════════════════════════════════════ */
+        .bestsellers { padding: var(--space-xl) 0; }
+        .section-header { text-align: center; margin-bottom: var(--space-lg); }
+        .section-header .label { display: block; margin-bottom: var(--space-sm); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+
+        .product-card {
+            background-color: var(--c-cream);
+            border-radius: var(--radius-lg);
+            padding: var(--space-sm);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: box-shadow 0.5s var(--ease-out-expo);
+        }
+        .product-card:hover {
+            box-shadow: var(--shadow-elevated);
+        }
+        .product-card-inner {
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius-arch);
+            overflow: hidden;
+            margin-bottom: var(--space-md);
+            position: relative;
+        }
+        .product-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s var(--ease-out-expo);
+        }
+        .product-card:hover .product-image img { transform: scale(1.06); }
+
+        .product-tag {
+            position: absolute;
+            top: var(--space-sm);
+            right: var(--space-sm);
+            padding: 0.4rem 1rem;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            border-radius: var(--radius-pill);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--c-ink);
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: all 0.4s var(--ease-out-expo);
+        }
+        .product-card:hover .product-tag {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-cta {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-md);
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s var(--ease-out-expo);
+            z-index: 5;
+        }
+        .product-card:hover .product-cta {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .product-cta-btn {
+            padding: 0.8rem 2rem;
+            background-color: var(--c-terra);
+            color: var(--c-cream);
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border-radius: var(--radius-pill);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-expo);
+            box-shadow: 0 4px 15px rgba(179, 117, 82, 0.3);
+        }
+        .product-cta-btn:hover {
+            background-color: var(--c-ink);
+            transform: scale(1.05);
+        }
+
+        .product-info { padding: 0 var(--space-sm) var(--space-sm); text-align: center; }
+        .product-info h3 { margin-bottom: 0.5rem; font-size: 1.5rem; }
+        .product-meta {
+            display: flex; justify-content: center; gap: 0.5rem;
+            color: var(--c-ink-light); font-size: 0.85rem; margin-bottom: 0.8rem;
+            font-family: var(--font-sans);
+            font-weight: 300;
+        }
+        .product-price {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            font-size: 1.15rem;
+            color: var(--c-terra);
+        }
+
+        /* ═══════════════════════════════════════════
+           STATS / INGREDIENTS BANNER
+        ═══════════════════════════════════════════ */
+        .stats-banner {
+            padding: var(--space-lg) 0;
+            background-color: var(--c-cream);
+            border-top: 1px solid rgba(46, 51, 38, 0.06);
+            border-bottom: 1px solid rgba(46, 51, 38, 0.06);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            text-align: center;
+        }
+        .stat-item { padding: var(--space-md); }
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 500;
+            color: var(--c-terra);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--c-ink-light);
+        }
+
+        /* ═══════════════════════════════════════════
+           PHILOSOPHY SECTION
+        ═══════════════════════════════════════════ */
+        .philosophy {
+            padding: var(--space-xl) 0;
+            background-color: var(--c-sand-light);
+        }
+        .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+
+        .phil-list { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-lg); }
+        .phil-item {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        .phil-icon {
+            width: 52px; height: 72px;
+            border: 1px solid var(--c-terra);
+            border-radius: 26px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            color: var(--c-terra);
+            transition: all 0.4s var(--ease-out-expo);
+        }
+        .phil-item:hover .phil-icon {
+            background-color: var(--c-terra);
+            color: var(--c-cream);
+        }
+
+        .phil-text h4 {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.88rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .phil-text p { font-size: 1rem; color: var(--c-ink-light); }
+
+        .phil-visual {
+            position: relative;
+            height: 100%;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .phil-glass-orb {
+            width: 420px; height: 420px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(226,211,196,0.7), rgba(179,117,82,0.3));
+            position: absolute;
+            filter: blur(50px);
+            z-index: 0;
+            animation: orbPulse 10s alternate infinite ease-in-out;
+        }
+
+        @keyframes orbPulse {
+            0% { transform: scale(0.88) rotate(0deg); opacity: 0.5; }
+            50% { transform: scale(1.05) rotate(5deg); opacity: 0.75; }
+            100% { transform: scale(0.95) rotate(-3deg); opacity: 0.6; }
+        }
+
+        .phil-img-main {
+            width: 70%; aspect-ratio: 3/4; object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-elevated);
+            position: relative; z-index: 2;
+        }
+
+        /* ═══════════════════════════════════════════
+           TESTIMONIAL / RITUAL SECTION
+        ═══════════════════════════════════════════ */
+        .ritual {
+            padding: var(--space-xl) 0;
+            background-color: var(--c-ink);
+            color: var(--c-cream);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .ritual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(179,117,82,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .ritual .label { color: var(--c-gold); display: block; margin-bottom: var(--space-md); }
+        .ritual h2 { color: var(--c-cream); margin-bottom: var(--space-md); }
+        .ritual-quote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 3vw, 2.8rem);
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 0 auto var(--space-md);
+            font-weight: 400;
+            font-style: italic;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0 0.35em;
+        }
+        .ritual-word {
+            position: relative;
+            display: inline-block;
+        }
+        .ritual-word-ghost {
+            color: rgba(248, 244, 240, 0.15);
+        }
+        .ritual-word-visible {
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: var(--c-cream);
+            opacity: 0;
+            transition: opacity 0.1s;
+        }
+        .ritual-author {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: rgba(248, 244, 240, 0.4);
+        }
+        .ritual-line {
+            width: 60px;
+            height: 1px;
+            background-color: var(--c-gold);
+            margin: var(--space-md) auto;
+            opacity: 0.5;
+        }
+
+        /* ═══════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════ */
+        footer {
+            background-color: var(--c-ink);
+            color: var(--c-cream);
+            padding: var(--space-xl) 0 var(--space-md);
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--c-terra), transparent);
+            opacity: 0.3;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+        .footer-brand h2 { color: var(--c-cream); margin-bottom: var(--space-sm); font-size: 2.5rem; }
+        .footer-brand p { color: rgba(248, 244, 240, 0.5); font-size: 1.05rem; line-height: 1.7; }
+
+        .newsletter-form {
+            display: flex;
+            border-bottom: 1px solid rgba(248, 244, 240, 0.2);
+            padding-bottom: 0.8rem;
+            margin-top: var(--space-lg);
+            width: 80%;
+            transition: border-color 0.3s;
+        }
+        .newsletter-form:focus-within {
+            border-color: var(--c-terra);
+        }
+        .newsletter-form input {
+            background: transparent;
+            border: none;
+            color: var(--c-cream);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            flex-grow: 1;
+            outline: none;
+        }
+        .newsletter-form input::placeholder { color: rgba(248, 244, 240, 0.25); }
+        .newsletter-form button {
+            background: transparent;
+            border: none;
+            color: var(--c-terra);
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        .newsletter-form button:hover { color: var(--c-cream); }
+
+        .footer-links h4 {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            font-size: 0.75rem;
+            color: rgba(248, 244, 240, 0.3);
+            margin-bottom: var(--space-md);
+        }
+        .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+        .footer-links a {
+            font-size: 0.95rem;
+            color: rgba(248, 244, 240, 0.65);
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+        .footer-links a:hover { color: var(--c-cream); transform: translateX(4px); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-md);
+            border-top: 1px solid rgba(248, 244, 240, 0.06);
+            font-size: 0.82rem;
+            color: rgba(248, 244, 240, 0.3);
+        }
+
+        /* ═══════════════════════════════════════════
+           GSAP ANIMATION HELPERS
+        ═══════════════════════════════════════════ */
+        .gs-reveal {
+            visibility: hidden;
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .hero-grid, .story-grid, .philosophy-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .hero-visual { height: 55vh; min-height: 380px; }
+            .hero-accent-card { bottom: -3%; left: 5%; }
+            .story-grid { display: flex; flex-direction: column-reverse; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .newsletter-form { width: 100%; }
+            .phil-visual { min-height: 400px; }
+        }
+
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+            .nav-links { display: none; }
+            .hero-accent-card { display: none; }
+            .floating-leaf { display: none; }
+        }
+
+        /* ═══════════════════════════════════════════
+           REDUCED MOTION
+        ═══════════════════════════════════════════ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .marquee-track { animation: none !important; }
+            .split-line-inner { transform: none !important; }
+            .gs-reveal { visibility: visible !important; }
+            .hero-image-wrap img { transform: none !important; }
+            .phil-item { opacity: 1 !important; transform: none !important; }
+            .image-reveal { clip-path: none !important; }
+            .scroll-progress { display: none; }
+            .curtain { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page Load Curtain -->
+    <div class="curtain" aria-hidden="true">
+        <div class="curtain-half curtain-top"></div>
+        <div class="curtain-half curtain-bottom"></div>
+        <span class="curtain-logo">Māra</span>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo" aria-label="Māra Botanics Home">Māra</a>
+            <div class="nav-links" id="navLinks">
+                <div class="nav-pill" id="navPill"></div>
+                <a href="#philosophie" class="nav-link label">Philosophie</a>
+                <a href="#kollektion" class="nav-link label">Kollektion</a>
+                <a href="#ritual" class="nav-link label">Ritual</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <!-- Gradient Mesh Background -->
+        <div class="hero-mesh" aria-hidden="true">
+            <div class="hero-mesh-orb"></div>
+            <div class="hero-mesh-orb"></div>
+            <div class="hero-mesh-orb"></div>
+        </div>
+
+        <!-- Floating Botanical Leaves -->
+        <div class="floating-leaf leaf-1" aria-hidden="true">
+            <svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="0.8" color="#849376">
+                <path d="M60 10 C20 40, 10 100, 60 150 C110 100, 100 40, 60 10Z"/>
+                <path d="M60 10 L60 150"/>
+                <path d="M60 50 C40 50, 30 65, 25 80"/>
+                <path d="M60 50 C80 50, 90 65, 95 80"/>
+                <path d="M60 80 C45 78, 35 88, 30 100"/>
+                <path d="M60 80 C75 78, 85 88, 90 100"/>
+                <path d="M60 110 C50 108, 42 115, 38 125"/>
+                <path d="M60 110 C70 108, 78 115, 82 125"/>
+            </svg>
+        </div>
+        <div class="floating-leaf leaf-2" aria-hidden="true">
+            <svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="0.8" color="#B37552">
+                <path d="M60 10 C20 40, 10 100, 60 150 C110 100, 100 40, 60 10Z"/>
+                <path d="M60 10 L60 150"/>
+                <path d="M60 50 C40 50, 30 65, 25 80"/>
+                <path d="M60 50 C80 50, 90 65, 95 80"/>
+            </svg>
+        </div>
+
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="label gs-reveal">Botanical Luxury</span>
+                    <h1>
+                        <span class="split-line"><span class="split-line-inner">Die Rückkehr zur</span></span>
+                        <span class="split-line"><span class="split-line-inner"><em class="serif" style="font-style: italic;">wahren</em> Natur.</span></span>
+                    </h1>
+                    <p class="gs-reveal">Māra Botanics vereint uraltes Pflanzenwissen mit puristischer Hautpflege. Für Rituale, die erden, nähren und die Zeit anhalten.</p>
+                    <a href="#kollektion" class="btn magnetic-btn gs-reveal">
+                        <span class="btn-text">Kollektion entdecken</span>
+                    </a>
+                </div>
+
+                <div class="hero-visual gs-reveal">
+                    <div class="hero-image-wrap">
+                        <img src="/assets/mara_hero_botanical_1775289799049.png" alt="Botanical textures and organic skincare by Māra">
+                    </div>
+                    <div class="hero-accent-card">
+                        <span class="label">Extraktionsverfahren</span>
+                        <h3 class="serif">Wild geerntet &<br>Kaltgepresst.</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Ticker -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">100% Natürlich</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Wild Geerntet</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Kaltgepresst</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Vegan & Cruelty-Free</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Handverlesen</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Regenerative Landwirtschaft</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Made in Europe</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Ohne Synthetik</span><span class="marquee-dot">&#9670;</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">100% Natürlich</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Wild Geerntet</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Kaltgepresst</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Vegan & Cruelty-Free</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Handverlesen</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Regenerative Landwirtschaft</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Made in Europe</span><span class="marquee-dot">&#9670;</span>
+            <span class="marquee-item">Ohne Synthetik</span><span class="marquee-dot">&#9670;</span>
+        </div>
+    </div>
+
+    <!-- Story / Philosophy -->
+    <section id="philosophie" class="story">
+        <div class="container story-grid">
+            <div class="story-image image-reveal gs-reveal">
+                <img src="/assets/mara_story_hands_1775289837285.png" alt="Hands carefully working with natural botanical ingredients">
+            </div>
+            <div class="story-content">
+                <span class="label gs-reveal">Unsere Essenz</span>
+                <h2 class="gs-reveal">Verwurzelt in der<br>Reinheit der Erde.</h2>
+                <p class="gs-reveal">Unsere Philosophie entspringt einer einfachen Überzeugung: Die potentesten Heilmittel liegen nicht im Labor, sondern im Boden verborgen. Wir betrachten Hautpflege nicht als Routine, sondern als intimes Ritual der Rückverbindung.</p>
+                <p class="gs-reveal">Jeder Tropfen Māra ist ein Destillat aus handverlesenen, sonnenverwöhnten Botanika — schonend extrahiert, um die lebendige Lebenskraft der Pflanze zu bewahren.</p>
+                <br>
+                <a href="#" class="btn btn-outline magnetic-btn gs-reveal">
+                    <span class="btn-text">Unsere Geschichte</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="kollektion" class="bestsellers">
+        <div class="container">
+            <div class="section-header">
+                <span class="label gs-reveal">Kollektion</span>
+                <h2 class="gs-reveal">Signatur-Rituale</h2>
+            </div>
+
+            <div class="product-grid">
+                <a href="#" class="product-card tilt-card gs-reveal" aria-label="Luminous Face Oil - 85 Euro">
+                    <div class="product-card-inner">
+                        <div class="product-image">
+                            <img src="/assets/mara_face_oil_1775289786111.png" alt="Luminous Face Oil with rosehip and sea buckthorn">
+                            <span class="product-tag">Bestseller</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Luminous Face Oil</h3>
+                            <div class="product-meta"><span>Hagebutte</span> &bull; <span>Sanddorn</span></div>
+                            <span class="product-price">85 &euro;</span>
+                        </div>
+                        <div class="product-cta">
+                            <span class="product-cta-btn">In den Warenkorb</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="product-card tilt-card gs-reveal" aria-label="Purifying Clay Mask - 54 Euro">
+                    <div class="product-card-inner">
+                        <div class="product-image">
+                            <img src="/assets/mara_clay_mask_1775289770965.png" alt="Purifying Clay Mask with French clay and matcha">
+                            <span class="product-tag">Ritual</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Purifying Clay Mask</h3>
+                            <div class="product-meta"><span>Französische Tonerde</span> &bull; <span>Matcha</span></div>
+                            <span class="product-price">54 &euro;</span>
+                        </div>
+                        <div class="product-cta">
+                            <span class="product-cta-btn">In den Warenkorb</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="product-card tilt-card gs-reveal" aria-label="Botanical Mist - 42 Euro">
+                    <div class="product-card-inner">
+                        <div class="product-image">
+                            <img src="/assets/mara_botanical_mist_1775289821303.png" alt="Botanical Hydration Mist with rosewater and aloe">
+                            <span class="product-tag">Neu</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Botanical Mist</h3>
+                            <div class="product-meta"><span>Rosenwasser</span> &bull; <span>Aloe</span></div>
+                            <span class="product-price">42 &euro;</span>
+                        </div>
+                        <div class="product-cta">
+                            <span class="product-cta-btn">In den Warenkorb</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item gs-reveal">
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">% Natürlich</div>
+                </div>
+                <div class="stat-item gs-reveal">
+                    <div class="stat-number" data-count="47">0</div>
+                    <div class="stat-label">Botanische Extrakte</div>
+                </div>
+                <div class="stat-item gs-reveal">
+                    <div class="stat-number" data-count="12">0</div>
+                    <div class="stat-label">Auszeichnungen</div>
+                </div>
+                <div class="stat-item gs-reveal">
+                    <div class="stat-number" data-count="0" data-suffix="%" data-value="98.7">0</div>
+                    <div class="stat-label">Kundenzufriedenheit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Details -->
+    <section class="philosophy">
+        <div class="container philosophy-grid">
+            <div class="phil-content">
+                <span class="label gs-reveal">Kompromisslos</span>
+                <h2 class="gs-reveal">Rein. Kraftvoll.<br>Bewusst.</h2>
+
+                <div class="phil-list">
+                    <div class="phil-item">
+                        <div class="phil-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L12 22M12 22C12 17 8 13 4 13M12 22C12 17 16 13 20 13M12 2C12 7 8 11 4 11M12 2C12 7 16 11 20 11"/></svg>
+                        </div>
+                        <div class="phil-text">
+                            <h4>100% Natürlichen Ursprungs</h4>
+                            <p>Keine synthetischen Füllstoffe. Nur pure, bioaktive Extrakte aus kontrolliertem Anbau.</p>
+                        </div>
+                    </div>
+                    <div class="phil-item">
+                        <div class="phil-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16A4 4 0 0012 8A4 4 0 0012 16Z"/></svg>
+                        </div>
+                        <div class="phil-text">
+                            <h4>Ethisch Gewonnen</h4>
+                            <p>Direkte Partnerschaften mit Kleinbauern und regenerativer Landwirtschaft weltweit.</p>
+                        </div>
+                    </div>
+                    <div class="phil-item">
+                        <div class="phil-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <div class="phil-text">
+                            <h4>Mikrobiom-Freundlich</h4>
+                            <p>Respektiert und stärkt den natürlichen Säureschutzmantel Ihrer Haut.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phil-visual gs-reveal">
+                <div class="phil-glass-orb" aria-hidden="true"></div>
+                <img class="phil-img-main" src="/assets/mara_clay_mask_1775289770965.png" alt="Close-up of Māra Clay Mask texture">
+            </div>
+        </div>
+    </section>
+
+    <!-- Ritual / Testimonial -->
+    <section id="ritual" class="ritual">
+        <div class="container">
+            <span class="label gs-reveal">Das Māra Ritual</span>
+            <div class="ritual-line gs-reveal"></div>
+            <blockquote class="ritual-quote" id="ritualQuote" data-text="Seit ich Māra verwende, ist meine Abendroutine kein Pflichtprogramm mehr — sie ist ein Moment der Stille, auf den ich mich den ganzen Tag freue.">
+            </blockquote>
+            <span class="ritual-author gs-reveal">Lena M. — Berlin</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid gs-reveal">
+                <div class="footer-brand">
+                    <h2>Māra</h2>
+                    <p>Wöchentliche Briefe über Hautgesundheit,<br>botanische Studien und exklusive Editionen.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <label for="newsletter-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email-Adresse</label>
+                        <input type="email" id="newsletter-email" placeholder="Ihre Email-Adresse" required>
+                        <button type="submit">Eintragen</button>
+                    </form>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Entdecken</h4>
+                    <ul>
+                        <li><a href="#">Alle Produkte</a></li>
+                        <li><a href="#">Die Philosophie</a></li>
+                        <li><a href="#">Inhaltsstoffe</a></li>
+                        <li><a href="#">Journal</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Service</h4>
+                    <ul>
+                        <li><a href="#">Kontakt</a></li>
+                        <li><a href="#">Versand & Retouren</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Impressum</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2024 Māra Botanics. All rights reserved.</span>
+                <span>Handcrafted with botanical precision.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════
+         INTERACTION SCRIPTS
+    ═══════════════════════════════════════════ -->
+    <script>
+    (function() {
+        'use strict';
+
+        // ── Reduced motion check ──
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ══════════════════════════════════════
+        // PAGE LOAD CURTAIN ANIMATION
+        // ══════════════════════════════════════
+        function playCurtainAnimation() {
+            if (prefersReducedMotion) {
+                document.querySelector('.curtain').style.display = 'none';
+                initPage();
+                return;
+            }
+
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    document.querySelector('.curtain').style.display = 'none';
+                }
+            });
+
+            tl.to('.curtain-logo', {
+                opacity: 1,
+                duration: 0.8,
+                ease: 'power2.out'
+            })
+            .to('.curtain-logo', {
+                opacity: 0,
+                duration: 0.5,
+                ease: 'power2.in',
+                delay: 0.4
+            })
+            .to('.curtain-top', {
+                yPercent: -100,
+                duration: 1,
+                ease: 'expo.inOut'
+            }, '-=0.1')
+            .to('.curtain-bottom', {
+                yPercent: 100,
+                duration: 1,
+                ease: 'expo.inOut'
+            }, '<')
+            .call(initPage, null, '-=0.5');
+        }
+
+        // ══════════════════════════════════════
+        // LENIS SMOOTH SCROLL
+        // ══════════════════════════════════════
+        const lenis = new Lenis({
+            autoRaf: false,
+            duration: 1.6,
+            easing: function(t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+            touchMultiplier: 1.5,
+            smoothWheel: true,
+            wheelMultiplier: 0.8,
+            infinite: false,
+        });
+
+        // Sync Lenis with GSAP ScrollTrigger — single RAF loop
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function(time) {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // ══════════════════════════════════════
+        // SCROLL PROGRESS BAR
+        // ══════════════════════════════════════
+        if (!prefersReducedMotion) {
+            gsap.to('.scroll-progress', {
+                width: '100%',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: true
+                }
+            });
+        }
+
+        // ══════════════════════════════════════
+        // NAV HIDE/SHOW ON SCROLL
+        // ══════════════════════════════════════
+        var lastScrollY = 0;
+        var navbar = document.getElementById('navbar');
+
+        lenis.on('scroll', function(e) {
+            var currentY = e.scroll;
+            if (currentY > lastScrollY && currentY > 100) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScrollY = currentY;
+        });
+
+        // ══════════════════════════════════════
+        // GSAP SCROLL ANIMATIONS
+        // ══════════════════════════════════════
+        function initPage() {
+            if (prefersReducedMotion) {
+                document.querySelectorAll('.gs-reveal').forEach(function(el) {
+                    el.style.visibility = 'visible';
+                });
+                document.querySelectorAll('.split-line-inner').forEach(function(el) {
+                    el.style.transform = 'translateY(0)';
+                });
+                document.querySelectorAll('.phil-item').forEach(function(el) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                });
+                document.querySelectorAll('.image-reveal').forEach(function(el) {
+                    el.style.clipPath = 'none';
+                });
+                return;
+            }
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            // ── Hero entrance — set initial states first ──
+            gsap.set('.hero-content .label', { opacity: 0, y: 25, visibility: 'visible' });
+            gsap.set('.hero-content p', { opacity: 0, y: 25, visibility: 'visible' });
+            gsap.set('.hero-content .btn', { opacity: 0, y: 25, visibility: 'visible' });
+            gsap.set('.hero-visual', { opacity: 0, scale: 0.96, visibility: 'visible' });
+
+            var heroTl = gsap.timeline({ delay: 0.15 });
+
+            heroTl.to('.hero-content .label', {
+                opacity: 1,
+                y: 0,
+                duration: 0.9,
+                ease: 'expo.out'
+            })
+            .to('.split-line-inner', {
+                y: 0,
+                duration: 1.3,
+                stagger: 0.1,
+                ease: 'expo.out'
+            }, '-=0.6')
+            .to('.hero-content p', {
+                opacity: 1,
+                y: 0,
+                duration: 0.9,
+                ease: 'expo.out'
+            }, '-=0.8')
+            .to('.hero-content .btn', {
+                opacity: 1,
+                y: 0,
+                duration: 0.9,
+                ease: 'expo.out'
+            }, '-=0.6')
+            .to('.hero-visual', {
+                opacity: 1,
+                scale: 1,
+                duration: 1.3,
+                ease: 'expo.out'
+            }, '-=1.1');
+
+            // ── Hero parallax ──
+            gsap.to('.hero-image-wrap img', {
+                yPercent: -12,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1.5
+                }
+            });
+
+            // ── Floating accent card parallax ──
+            gsap.to('.hero-accent-card', {
+                y: -50,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'center center',
+                    end: 'bottom top',
+                    scrub: 1.5
+                }
+            });
+
+            // ── Floating leaves parallax ──
+            gsap.to('.leaf-1', {
+                y: -80,
+                rotation: 12,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 2
+                }
+            });
+            gsap.to('.leaf-2', {
+                y: -50,
+                rotation: -8,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 2
+                }
+            });
+
+            // ── Story image clip-path reveal ──
+            gsap.to('.image-reveal', {
+                clipPath: 'inset(0% 0 0 0)',
+                duration: 1.4,
+                ease: 'expo.inOut',
+                scrollTrigger: {
+                    trigger: '.story',
+                    start: 'top 70%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // ── Story image parallax ──
+            gsap.to('.story-image img', {
+                yPercent: -10,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.story',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1.5
+                }
+            });
+
+            // ── Generic scroll reveals ──
+            document.querySelectorAll('.gs-reveal').forEach(function(el) {
+                // Skip hero elements (handled separately)
+                if (el.closest('.hero-content') || el.closest('.hero-visual')) return;
+
+                gsap.fromTo(el, {
+                    y: 40,
+                    opacity: 0,
+                    visibility: 'hidden'
+                }, {
+                    y: 0,
+                    opacity: 1,
+                    visibility: 'visible',
+                    duration: 1,
+                    ease: 'expo.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // ── Product cards staggered entrance ──
+            gsap.fromTo('.product-card', {
+                y: 80,
+                opacity: 0
+            }, {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                stagger: 0.15,
+                ease: 'expo.out',
+                scrollTrigger: {
+                    trigger: '.product-grid',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // ── Stats counter animation ──
+            document.querySelectorAll('.stat-number').forEach(function(el) {
+                var targetValue = el.dataset.value
+                    ? parseFloat(el.dataset.value)
+                    : parseInt(el.dataset.count);
+                var isDecimal = el.dataset.value !== undefined;
+                var suffix = el.dataset.suffix || '';
+
+                var obj = { val: 0 };
+
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: 'top 85%',
+                    onEnter: function() {
+                        gsap.to(obj, {
+                            val: targetValue,
+                            duration: 2,
+                            ease: 'expo.out',
+                            onUpdate: function() {
+                                if (isDecimal) {
+                                    el.textContent = obj.val.toFixed(1) + suffix;
+                                } else {
+                                    el.textContent = Math.round(obj.val) + suffix;
+                                }
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+
+            // ── Philosophy items stagger ──
+            gsap.to('.phil-item', {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: 'expo.out',
+                scrollTrigger: {
+                    trigger: '.phil-list',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // ── Philosophy image parallax ──
+            gsap.to('.phil-img-main', {
+                yPercent: -6,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.philosophy',
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1.5
+                }
+            });
+
+            // ── Ritual section ──
+            gsap.fromTo('.ritual-quote', {
+                opacity: 0,
+                y: 30,
+                scale: 0.97
+            }, {
+                opacity: 0.9,
+                y: 0,
+                scale: 1,
+                duration: 1.4,
+                ease: 'expo.out',
+                scrollTrigger: {
+                    trigger: '.ritual',
+                    start: 'top 65%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // ── Footer reveal ──
+            gsap.fromTo('.footer-grid', {
+                y: 40,
+                opacity: 0
+            }, {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: 'expo.out',
+                scrollTrigger: {
+                    trigger: 'footer',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        }
+
+        // ══════════════════════════════════════
+        // MAGNETIC BUTTONS
+        // ══════════════════════════════════════
+        if (!prefersReducedMotion) {
+            document.querySelectorAll('.magnetic-btn').forEach(function(btn) {
+                btn.addEventListener('mousemove', function(e) {
+                    var rect = btn.getBoundingClientRect();
+                    var x = e.clientX - rect.left - rect.width / 2;
+                    var y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, {
+                        x: x * 0.3,
+                        y: y * 0.3,
+                        duration: 0.4,
+                        ease: 'power2.out'
+                    });
+                });
+
+                btn.addEventListener('mouseleave', function() {
+                    gsap.to(btn, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.6,
+                        ease: 'elastic.out(1, 0.5)'
+                    });
+                });
+            });
+        }
+
+        // ══════════════════════════════════════
+        // 3D TILT CARDS
+        // ══════════════════════════════════════
+        if (!prefersReducedMotion) {
+            document.querySelectorAll('.tilt-card').forEach(function(card) {
+                var inner = card.querySelector('.product-card-inner');
+
+                card.addEventListener('mousemove', function(e) {
+                    var rect = card.getBoundingClientRect();
+                    var x = (e.clientX - rect.left) / rect.width;
+                    var y = (e.clientY - rect.top) / rect.height;
+                    var rotateX = (y - 0.5) * -8;
+                    var rotateY = (x - 0.5) * 8;
+
+                    inner.style.transform =
+                        'perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) scale3d(1.02, 1.02, 1.02)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    inner.style.transform =
+                        'perspective(800px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        // ══════════════════════════════════════
+        // NAV SLIDING PILL
+        // ══════════════════════════════════════
+        (function() {
+            var navLinks = document.getElementById('navLinks');
+            var navPill = document.getElementById('navPill');
+            if (!navLinks || !navPill) return;
+
+            var links = navLinks.querySelectorAll('.nav-link');
+
+            links.forEach(function(link) {
+                link.addEventListener('mouseenter', function() {
+                    var rect = link.getBoundingClientRect();
+                    var parentRect = navLinks.getBoundingClientRect();
+                    navPill.style.left = (rect.left - parentRect.left) + 'px';
+                    navPill.style.width = rect.width + 'px';
+                });
+            });
+
+            navLinks.addEventListener('mouseleave', function() {
+                navPill.style.opacity = '0';
+            });
+        })();
+
+        // ══════════════════════════════════════
+        // RITUAL — SCROLL-LINKED TEXT REVEAL
+        // ══════════════════════════════════════
+        (function() {
+            var quote = document.getElementById('ritualQuote');
+            if (!quote) return;
+
+            var text = quote.dataset.text;
+            var words = text.split(' ');
+
+            // Build word-by-word HTML
+            quote.innerHTML = words.map(function(word) {
+                return '<span class="ritual-word">' +
+                    '<span class="ritual-word-ghost">' + word + '</span>' +
+                    '<span class="ritual-word-visible">' + word + '</span>' +
+                '</span>';
+            }).join('');
+
+            if (prefersReducedMotion) {
+                // Show all words immediately
+                quote.querySelectorAll('.ritual-word-visible').forEach(function(el) {
+                    el.style.opacity = '1';
+                });
+                return;
+            }
+
+            // GSAP scroll-linked word reveal
+            var wordEls = quote.querySelectorAll('.ritual-word-visible');
+
+            wordEls.forEach(function(wordEl, i) {
+                var start = i / wordEls.length;
+                var end = start + (1 / wordEls.length);
+
+                gsap.to(wordEl, {
+                    opacity: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.ritual',
+                        start: 'top 60%',
+                        end: 'bottom 40%',
+                        scrub: true,
+                        onUpdate: function(self) {
+                            var progress = self.progress;
+                            if (progress >= start && progress <= end + 0.05) {
+                                wordEl.style.opacity = Math.min(1, (progress - start) / (end - start));
+                            } else if (progress > end + 0.05) {
+                                wordEl.style.opacity = '1';
+                            }
+                        }
+                    }
+                });
+            });
+        })();
+
+        // ══════════════════════════════════════
+        // LAUNCH
+        // ══════════════════════════════════════
+        window.addEventListener('DOMContentLoaded', function() {
+            playCurtainAnimation();
+        });
+
+    })();
+    </script>
+</body>
+</html>
